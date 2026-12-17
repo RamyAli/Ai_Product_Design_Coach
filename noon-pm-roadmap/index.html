@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senior PM learning roadmap</title>
+<meta name="claude:search" content="A 24-week learning roadmap dashboard for a Senior Product Manager, Consumer role in quick-commerce grocery. It shows a timeline of 13 skill tracks taken from the job description, each with books, online courses, free reads and practice projects, and lets the viewer tick off resources and track progress. Dark navy page with a Gantt-style plan, progress bars and filterable resource cards, like a study planner or skills tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2f52;--bg3:#163a63;--line:#25507e;--ink:#fff;--mute:#b6c8de;--sky:#8fd3ff;--pink:#ff5c8a;--p1:#8fd3ff;--p2:#5fb0f0;--p3:#ff5c8a;--p4:#ffb3c8;--p5:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(34px,5.2vw,56px);line-height:1.05;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+h3{font-size:19px;line-height:1.2;margin:0}
+p{margin:0}
+.lede{color:var(--mute);max-width:68ch;font-size:17px}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.start{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+input,button{font:inherit}
+input[type=date],input[type=search]{font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+/* timeline */
+.plan{background:var(--bg2);border-radius:18px;padding:18px clamp(12px,2vw,24px) 14px}
+.now{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-bottom:14px}
+.now b{font-size:22px;font-weight:600}
+.now span{color:var(--mute)}
+.g{margin-top:26px;display:grid;grid-template-columns:clamp(112px,22%,230px) minmax(0,1fr);row-gap:6px;column-gap:12px;position:relative}
+.g .lab{font-size:14px;line-height:1.2;display:flex;align-items:center;color:var(--ink);text-decoration:none;min-height:30px}
+.g .lab:hover{color:var(--sky)}
+.trk{position:relative;height:30px;border-radius:6px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/6 - 1px),rgba(143,211,255,.12) calc(100%/6 - 1px),rgba(143,211,255,.12) calc(100%/6))}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid var(--c)}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--c);opacity:.6}
+.bar em{position:absolute;inset:0;display:flex;align-items:center;padding-left:8px;font-style:normal;font-size:12.5px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding-top:4px}
+.nowline{position:absolute;top:0;bottom:24px;width:2px;background:var(--pink);pointer-events:none}
+.nowline::after{content:"You are here";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12.5px;color:var(--pink);white-space:nowrap;font-weight:600}
+.phases{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
+.phases span{display:inline-flex;align-items:center;gap:6px}
+.phases span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.stat{padding:4px 0}
+.stat b{display:block;font-size:clamp(30px,4vw,44px);font-weight:300;line-height:1}
+.stat span{color:var(--mute);font-size:14px}
+.stat.hot b{color:var(--pink);font-weight:500}
+
+/* filters */
+.bar2{background:var(--bg3)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--sky);color:var(--bg);border-color:var(--sky);font-weight:600}
+.filters input[type=search]{flex:1 1 220px}
+.ph{margin:36px 0 14px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.ph:first-child{margin-top:0}
+.ph small{color:var(--mute);font-size:15px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
+.card{background:var(--bg2);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--c)}
+.card .wk{font-size:13.5px;color:var(--mute)}
+.card q{display:block;font-size:14.5px;color:var(--sky);quotes:none;border-left:2px solid var(--line);padding-left:10px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mute)}
+.prog div{flex:1;height:6px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.prog div i{display:block;height:100%;background:var(--pink);border-radius:4px}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+li label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:8px 6px;border-radius:10px;cursor:pointer;align-items:start}
+li label:hover{background:var(--bg3)}
+li input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--pink);cursor:pointer}
+li .t{font-weight:600;line-height:1.3}
+li .t a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}
+li .t a:hover{color:var(--sky)}
+li .m{font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+li .n{font-size:14px;color:var(--mute);margin-top:3px}
+.pill{font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--bg3);color:var(--sky)}
+.pill.free{background:rgba(143,211,255,.16)}
+.pill.paid{background:rgba(255,92,138,.16);color:#ffb3c8}
+li.done .t{text-decoration:line-through;text-decoration-color:var(--pink);opacity:.7}
+.proof{background:var(--bg3);border-radius:12px;padding:12px 14px;font-size:15px}
+.proof b{color:var(--pink);font-weight:600}
+.empty{color:var(--mute);padding:20px 0}
+
+/* weekly rhythm */
+.rhythm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:18px}
+.rhythm div{border-top:2px solid var(--sky);padding-top:10px}
+.rhythm b{display:block;font-size:17px;margin-bottom:4px}
+.rhythm p{color:var(--mute);font-size:15px}
+.foot{color:var(--mute);font-size:14px}
+.sync{font-size:13.5px;color:var(--mute)}
+@media(max-width:600px){.bar em{font-size:0}.nowline::after{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.bar i,.prog i{transition:width .4s ease}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Senior PM, Consumer:<br>your 24-week skill roadmap</h1>
+    <p class="lede">Every skill in the noon Minutes job description, turned into a weekly plan with books, courses, free reads and a practice project you can show in interviews. About 8–10 hours a week.</p>
+   </div>
+   <label class="start" for="startDate">Week 1 starts on
+    <input type="date" id="startDate">
+   </label>
+  </div>
+
+  <div class="plan" aria-label="24-week timeline">
+   <div class="now"><b id="nowWeek">Week 1 of 24</b><span id="nowFocus"></span></div>
+   <div class="g" id="gantt"></div>
+   <div class="phases" id="phaseKey"></div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+ </div>
+</header>
+
+<section class="band bar2" aria-label="Filters">
+ <div class="wrap filters" id="filters">
+  <button class="chip" data-f="all" aria-pressed="true">All</button>
+  <button class="chip" data-f="Book" aria-pressed="false">Books</button>
+  <button class="chip" data-f="Course" aria-pressed="false">Courses</button>
+  <button class="chip" data-f="Read" aria-pressed="false">Free reads</button>
+  <button class="chip" data-f="Practice" aria-pressed="false">Practice</button>
+  <button class="chip" data-f="free" aria-pressed="false">Free only</button>
+  <input type="search" id="q" placeholder="Search skills or resources (e.g. SQL, evals)" aria-label="Search">
+ </div>
+</section>
+
+<main class="band">
+ <div class="wrap" id="tracks"></div>
+</main>
+
+<section class="band" style="background:var(--bg2)">
+ <div class="wrap">
+  <h2>A week that keeps you moving</h2>
+  <p class="lede">The job asks for a bias for action, so every week ends with something made, not just read.</p>
+  <div class="rhythm">
+   <div><b>Mon–Tue · 3 h learn</b><p>One chapter or course module from the current track.</p></div>
+   <div><b>Wed–Thu · 3 h do</b><p>The track's practice task, on noon Minutes or a competitor you can open on your phone.</p></div>
+   <div><b>Fri · 1 h write</b><p>A five-line note: what I learned, what I built, the metric it would move, open questions.</p></div>
+   <div><b>Weekend · 1–2 h teardown</b><p>One quick-commerce flow (search, cart, tracking) with three issues and a fix for each.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap foot">
+  <p>Ticks are saved to your account when you're signed in to Claude, otherwise in this browser only. <span class="sync" id="sync"></span></p>
+  <p style="margin-top:8px">Hours are rough estimates. Prices and course availability change: check the provider before paying. Links without a fixed address open a web search for the title.</p>
+ </div>
+</footer>
+
+<script>
+{
+const PH={1:["Foundations","var(--p1)"],2:["Data & experiments","var(--p2)"],3:["AI, tech & design","var(--p3)"],4:["Business & region","var(--p4)"],5:["Land the job","var(--p5)"]};
+const S=[
+{id:"disc",p:1,w:[1,4],n:"Customer discovery & research",jd:"Find the problems worth solving through customer interviews, usability tests, funnel data, app reviews and customer support tickets.",
+ r:[["The Mom Test","Rob Fitzpatrick","Book","Paid",4,"https://www.momtestbook.com/","How to interview customers without them lying to you. Read first."],
+ ["Continuous Discovery Habits","Teresa Torres","Book","Paid",8,"https://www.producttalk.org/","Weekly interviews and the opportunity-solution tree."],
+ ["Usability Testing 101","Nielsen Norman Group","Read","Free",1,"https://www.nngroup.com/articles/usability-testing-101/"],
+ ["Affinity diagramming for research synthesis","Nielsen Norman Group","Read","Free",1,"https://www.nngroup.com/articles/affinity-diagram/"],
+ ["Mine 200 app-store reviews","noon, Talabat Mart, Careem Quik, Kibsons","Practice","Free",6,"","Tag each review by theme (availability, delivery time, substitutions, price) and count."],
+ ["Run 5 shopper interviews","Quick-commerce users in UAE / KSA","Practice","Free",5,"","Use a Mom Test script: ask about their last order, not opinions."]],
+ proof:"A one-page \u201ctop 5 problems\u201d memo for one noon Minutes area, each backed by reviews and interview quotes."},
+{id:"metr",p:1,w:[3,6],n:"Product metrics & funnels",jd:"Own one consumer area and its main metric.",
+ r:[["Lean Analytics","Alistair Croll & Benjamin Yoskovitz","Book","Paid",8,"https://leananalyticsbook.com/"],
+ ["The North Star Playbook","Amplitude","Read","Free",2,""],
+ ["Amplitude Academy","Amplitude","Course","Free",6,"https://academy.amplitude.com/","Funnels, retention charts and cohorts, hands-on."],
+ ["Lenny's Newsletter: retention & growth benchmarks","Lenny Rachitsky","Read","Free",2,"https://www.lennysnewsletter.com/"],
+ ["Draw the metric tree","Orders per week = active customers \u00d7 order frequency","Practice","Free",3,"","Then the funnel: home \u2192 search \u2192 product \u2192 cart \u2192 checkout \u2192 order."]],
+ proof:"A metric tree for your chosen area with its input metrics and guardrails (delivery time, cancellations, margin)."},
+{id:"spec",p:1,w:[4,8],n:"Roadmaps, prioritisation & specs",jd:"Build a quarterly roadmap tied to business goals, and be clear about what you're not doing and why. Write clear specs with a hypothesis and a success metric.",
+ r:[["Inspired (2nd edition)","Marty Cagan","Book","Paid",8,"https://www.svpg.com/books/"],
+ ["Escaping the Build Trap","Melissa Perri","Book","Paid",5,""],
+ ["Working Backwards","Colin Bryar & Bill Carr","Book","Paid",7,"","Amazon's PR/FAQ: write the launch note before the spec."],
+ ["Good Strategy Bad Strategy","Richard Rumelt","Book","Paid",8,"","The best guide to saying no on purpose."],
+ ["PRD templates roundup","Lenny Rachitsky","Read","Free",1,""],
+ ["Write a 1-page spec","Hypothesis \u2192 metric \u2192 non-goals","Practice","Free",3,"","\u201cIf we show delivery ETA on the product card, cart conversion rises 2% because\u2026\u201d"]],
+ proof:"A quarterly roadmap in Now / Next / Not doing columns, with one line of reasoning for each item you cut."},
+{id:"sql",p:2,w:[5,10],n:"SQL & data analysis",jd:"You pull and analyse data (SQL is a plus).",
+ r:[["SQLBolt","Interactive lessons","Course","Free",6,"https://sqlbolt.com/","Start here: 18 short browser exercises."],
+ ["Intro to SQL + Advanced SQL","Kaggle Learn","Course","Free",8,"https://www.kaggle.com/learn/intro-to-sql","Runs on BigQuery, like many real company warehouses."],
+ ["SQL Tutorial for Data Analysis","Mode","Course","Free",10,"https://mode.com/sql-tutorial/"],
+ ["Product-analytics SQL questions","DataLemur","Practice","Free",10,"https://datalemur.com/","Free tier is enough; focus on funnel and retention questions."],
+ ["Google Data Analytics Certificate","Google on Coursera","Course","Paid",60,"https://www.coursera.org/professional-certificates/google-data-analytics","Optional, only if you want a credential."],
+ ["Analyse the Instacart grocery dataset","Kaggle: Instacart Market Basket","Practice","Free",12,"https://www.kaggle.com/c/instacart-market-basket-analysis","Reorder rate, basket size, order time patterns: very close to noon Minutes."]],
+ proof:"A public notebook on the Instacart data answering \u201cwhat drives reorders?\u201d with three charts and a recommendation."},
+{id:"exp",p:2,w:[8,12],n:"A/B testing & experiments",jd:"Design and read A/B tests, and keep improving after launch until the metric moves.",
+ r:[["A/B Testing","Google on Udacity","Course","Free",20,"https://www.udacity.com/course/ab-testing--ud257"],
+ ["Trustworthy Online Controlled Experiments","Ron Kohavi, Diane Tang & Ya Xu","Book","Paid",12,"https://experimentguide.com/","The reference book: guardrails, sample ratio mismatch, novelty effects."],
+ ["How Not To Run an A/B Test","Evan Miller","Read","Free",1,"https://www.evanmiller.org/how-not-to-run-an-ab-test.html"],
+ ["Sample size calculator","Evan Miller","Tool","Free",1,"https://www.evanmiller.org/ab-testing/sample-size.html"],
+ ["Write 3 experiment briefs","Hypothesis, primary metric, guardrails, MDE, duration","Practice","Free",4,""]],
+ proof:"An experiment brief and a mock readout for a cart change, including the guardrails (basket size, cancellations, delivery time)."},
+{id:"grow",p:2,w:[9,14],n:"Growth, retention & frequency",jd:"A record of moving a consumer metric such as conversion, retention or order frequency.",
+ r:[["Hacking Growth","Sean Ellis & Morgan Brown","Book","Paid",7,""],
+ ["Hooked","Nir Eyal","Book","Paid",5,"","Habit loops: why people reorder groceries weekly."],
+ ["Andrew Chen's essays","andrewchen.com","Read","Free",3,"https://andrewchen.com/"],
+ ["Retention + Engagement program","Reforge","Course","Paid",20,"https://www.reforge.com/","Optional and pricey; worth it if an employer pays."],
+ ["Build cohort retention curves","On your Instacart notebook","Practice","Free",5,"","Find the habit moment: which first-week behaviour predicts a 4th order?"]],
+ proof:"A retention analysis with cohort curves and three levers to lift order frequency, each with an estimated impact."},
+{id:"ai",p:3,w:[11,16],n:"AI products: agents & evals",jd:"Strong data and AI skills. Ability to orchestrate agents and run evals on AI product features.",
+ r:[["AI for Everyone","Andrew Ng, DeepLearning.AI on Coursera","Course","Free",6,"","Free to audit. Vocabulary and what AI can and can't do."],
+ ["Building effective agents","Anthropic","Read","Free",1,"https://www.anthropic.com/research/building-effective-agents","Workflows vs agents, and when to use each."],
+ ["Anthropic Academy","Anthropic","Course","Free",8,"https://anthropic.skilljar.com/","Prompting, tool use and agent courses."],
+ ["Short courses on agents & evaluating agents","DeepLearning.AI","Course","Free",6,"https://www.deeplearning.ai/short-courses/"],
+ ["Your AI Product Needs Evals","Hamel Husain","Read","Free",1,"https://hamel.dev/blog/posts/evals/","The clearest guide to error analysis and eval sets."],
+ ["AI Evals for Engineers & PMs","Hamel Husain & Shreya Shankar, Maven","Course","Paid",15,"https://maven.com/parlance-labs/evals"],
+ ["AI Engineering","Chip Huyen","Book","Paid",12,""],
+ ["Build and evaluate a ticket-triage agent","Claude + 100 labelled reviews or tickets","Practice","Free",10,"","Label the data yourself, measure accuracy per theme, improve the prompt, re-run."]],
+ proof:"A spec for an AI feature (e.g. \u201cbuild my iftar basket\u201d) with an eval rubric, a 50-case test set and before/after scores."},
+{id:"ux",p:3,w:[13,18],n:"Mobile product sense & design",jd:"Outstanding product sense for mobile experiences, and a close working relationship with design.",
+ r:[["Don't Make Me Think","Steve Krug","Book","Paid",4,""],
+ ["The Design of Everyday Things","Don Norman","Book","Paid",8,""],
+ ["E-commerce & checkout UX research","Baymard Institute","Read","Free",4,"https://baymard.com/research","Free articles on search, product lists, cart and checkout."],
+ ["UX case studies","Growth.Design","Read","Free",3,"https://growth.design/case-studies"],
+ ["Mobile flow library","Mobbin","Tool","Free",2,"https://mobbin.com/","Compare grocery and delivery app screens side by side."],
+ ["Figma basics","Figma tutorials","Course","Free",4,"","Enough to sketch flows and comment well on designs."]],
+ proof:"Four app teardowns comparing noon Minutes with Talabat Mart and Careem Quik on search, cart and order tracking."},
+{id:"tech",p:3,w:[15,18],n:"Technical fluency",jd:"Enough technical understanding to make trade-offs with engineers.",
+ r:[["Swipe to Unlock","Neel Mehta, Aditya Agashe & Parth Detroja","Book","Paid",6,""],
+ ["CS50's Computer Science for Business Professionals","Harvard on edX","Course","Free",12,""],
+ ["System Design Primer","GitHub, donnemartin","Read","Free",4,"https://github.com/donnemartin/system-design-primer","Skim caching, APIs and queues only."],
+ ["ByteByteGo newsletter","Alex Xu","Read","Free",2,"https://blog.bytebytego.com/"],
+ ["Map one feature's tech choices","APIs, app release vs feature flag, latency, caching","Practice","Free",3,""]],
+ proof:"A trade-off note, e.g. live stock on product lists: accuracy vs page speed vs cost, and what you'd ship first."},
+{id:"comm",p:4,w:[17,20],n:"Commercial judgement & unit economics",jd:"Weigh conversion against basket size, discounts and delivery cost. Work with Commercial & Operations on stock, delivery times, pricing and promotions.",
+ r:[["Monetizing Innovation","Madhavan Ramanujam & Georg Tacke","Book","Paid",6,""],
+ ["Confessions of the Pricing Man","Hermann Simon","Book","Paid",6,""],
+ ["16 Startup Metrics","a16z","Read","Free",1,"https://a16z.com/16-startup-metrics/"],
+ ["Instacart engineering blog","Instacart","Read","Free",3,"https://tech.instacart.com/","Posts on item availability, substitutions and delivery logistics."],
+ ["Economics for Managers","Harvard Business School Online","Course","Paid",30,"","Optional, for a deeper footing."],
+ ["Build a contribution-margin-per-order model","Spreadsheet","Practice","Free",5,"","Basket size, gross margin, discount, picking and delivery cost; test a \u201cfree delivery over a minimum basket\u201d change."]],
+ proof:"A one-page promo decision memo: conversion up, margin per order down \u2014 ship, change or kill, and why."},
+{id:"mena",p:4,w:[17,22],n:"Building for the Middle East",jd:"Build for customers in the middle east, and know where their needs differ.",
+ r:[["Bidirectionality (RTL) guidelines","Material Design","Read","Free",1,"https://m2.material.io/design/usability/bidirectionality.html"],
+ ["Right to left","Apple Human Interface Guidelines","Read","Free",1,"https://developer.apple.com/design/human-interface-guidelines/right-to-left"],
+ ["The Culture Map","Erin Meyer","Book","Paid",7,""],
+ ["Use the apps in Arabic for a week","noon and two competitors","Practice","Free",3,"","Log RTL bugs, mixed Arabic/English search, transliterated queries."],
+ ["Ramadan, payday & payment study","Desk research + interviews","Practice","Free",6,"","Iftar and suhoor peaks, bulk baskets, salary-day spikes, cash on delivery, family ordering."]],
+ proof:"A short deck: eight ways GCC grocery shoppers differ, each with a design or product implication."},
+{id:"lead",p:4,w:[19,22],n:"Stakeholder alignment & writing",jd:"Keep noon's platform teams aligned on what's shipping and why.",
+ r:[["Writing for Busy Readers","Todd Rogers & Jessica Lasky-Fink","Book","Paid",5,""],
+ ["Crucial Conversations","Kerry Patterson et al.","Book","Paid",6,""],
+ ["Write a weekly update","Shipped, learned, next, risks, asks","Practice","Free",2,"","Five lines, every Friday, sent to a friend or mentor."]],
+ proof:"A sample monthly product review: metric movement, experiments, decisions needed from Commercial & Ops."},
+{id:"job",p:5,w:[21,24],n:"Your metric story & interviews",jd:"A record of moving a consumer metric such as conversion, retention or order frequency, and the ability to explain how you did it.",
+ r:[["Decode and Conquer","Lewis C. Lin","Book","Paid",6,""],
+ ["Cracking the PM Interview","Gayle McDowell & Jackie Bavaro","Book","Paid",8,""],
+ ["PM interview course & mock interviews","Exponent","Course","Paid",10,"https://www.tryexponent.com/"],
+ ["Write 3 metric stories","Baseline \u2192 what you changed \u2192 result \u2192 what you learned","Practice","Free",4,"","Use real numbers from past work; if none, use your Instacart and experiment projects."],
+ ["Assemble a noon Minutes case study","All your proof pieces","Practice","Free",8,"","Problem, evidence, solution, experiment, expected impact, AI angle, Middle East angle."]],
+ proof:"Three crisp metric stories plus one case study you can walk through in 10 minutes."}
+];
+S.forEach(s=>s.r=s.r.map((a,i)=>({id:s.id+"-"+i,t:a[0],by:a[1],ty:a[2],c:a[3],h:a[4],u:a[5],note:a[6]||""})));
+const ALL=S.flatMap(s=>s.r);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link=r=>r.u||"https://www.google.com/search?q="+encodeURIComponent(r.t+" "+r.by);
+const LS="noonpm.v1";
+let st={done:{},start:""};
+try{const x=JSON.parse(localStorage.getItem(LS)||"null");if(x)st=Object.assign(st,x)}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+let filt="all",q="";
+const $=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const week=()=>{const s=st.start||today();const [y,m,d]=s.split("-").map(Number);const a=new Date(y,m-1,d);const n=new Date();n.setHours(0,0,0,0);return Math.floor((n-a)/864e5/7)+1};
+const pct=rs=>rs.length?Math.round(rs.filter(r=>st.done[r.id]).length/rs.length*100):0;
+
+function gantt(){
+ const wk=week();
+ $("gantt").innerHTML=S.map(s=>{const l=(s.w[0]-1)/24*100,w=(s.w[1]-s.w[0]+1)/24*100,c=PH[s.p][1],p=pct(s.r);
+  return `<a class="lab" href="#${s.id}">${esc(s.n)}</a><div class="trk"><div class="bar" style="--c:${c};left:${l}%;width:${w}%" title="${esc(s.n)}: weeks ${s.w[0]}–${s.w[1]}, ${p}% done"><i style="width:${p}%"></i><em>Wk ${s.w[0]}–${s.w[1]}</em></div></div>`}).join("")+
+  `<span></span><div class="ticks"><span>Wk 1</span><span>4</span><span>8</span><span>12</span><span>16</span><span>20</span><span>24</span></div>`+
+  (wk>=1&&wk<=24?`<div class="nowline" id="nl"></div>`:"");
+ const nl=$("nl");
+ if(nl){const tr=document.querySelector(".trk");const g=$("gantt");const x=tr.offsetLeft+(wk-.5)/24*tr.offsetWidth;nl.style.left=x+"px"}
+ const cur=S.filter(s=>wk>=s.w[0]&&wk<=s.w[1]);
+ $("nowWeek").textContent=wk<1?"Starts in "+(1-wk)+" week"+(wk===0?"":"s"):wk>24?"Plan complete":"Week "+wk+" of 24";
+ $("nowFocus").textContent=wk<1||wk>24?(wk>24?"Time to apply \u2014 and keep shipping practice projects.":"Pick a start date that suits you."):"Focus now: "+cur.map(s=>s.n).join(" \u00b7 ");
+}
+function stats(){
+ const d=ALL.filter(r=>st.done[r.id]),free=ALL.filter(r=>r.c==="Free");
+ const hrs=ALL.reduce((a,r)=>a+(r.ty==="Course"&&r.h>=30?0:r.h),0);
+ $("stats").innerHTML=[
+  [pct(ALL)+"%","complete ("+d.length+" of "+ALL.length+")",1],
+  [S.length,"skill tracks from the JD"],
+  [ALL.length,"resources & practice tasks"],
+  [free.length,"of them free"],
+  ["~"+Math.round(hrs/24),"hours a week (core plan)"]
+ ].map(a=>`<div class="stat${a[2]?" hot":""}"><b>${a[0]}</b><span>${esc(a[1])}</span></div>`).join("");
+}
+function match(r,s){
+ if(filt==="free"&&r.c!=="Free")return false;
+ if(filt!=="all"&&filt!=="free"&&r.ty!==filt&&!(filt==="Read"&&r.ty==="Tool"))return false;
+ if(!q)return true;
+ return (s.n+" "+s.jd+" "+r.t+" "+r.by+" "+r.note+" "+r.ty).toLowerCase().includes(q);
+}
+function cards(){
+ let out="";
+ for(const p of [1,2,3,4,5]){
+  const ss=S.filter(s=>s.p===p).map(s=>({s,rs:s.r.filter(r=>match(r,s))})).filter(x=>x.rs.length);
+  if(!ss.length)continue;
+  const wks=S.filter(s=>s.p===p);const a=Math.min(...wks.map(s=>s.w[0])),b=Math.max(...wks.map(s=>s.w[1]));
+  out+=`<div class="ph"><h2>${esc(PH[p][0])}</h2><small>Weeks ${a}–${b}</small></div><div class="cards">`+
+  ss.map(({s,rs})=>{const pc=pct(s.r);return `<article class="card" id="${s.id}" style="--c:${PH[p][1]}">
+   <div><h3>${esc(s.n)}</h3><div class="wk">Weeks ${s.w[0]}–${s.w[1]} · ${s.r.reduce((a,r)=>a+r.h,0)} h total</div></div>
+   <q>${esc(s.jd)}</q>
+   <div class="prog"><div><i style="width:${pc}%"></i></div><span data-pc="${s.id}">${pc}%</span></div>
+   <ul>${rs.map(r=>`<li class="${st.done[r.id]?"done":""}"><label><input type="checkbox" id="cb-${r.id}" data-id="${r.id}" ${st.done[r.id]?"checked":""}><span>
+    <span class="t"><a href="${esc(link(r))}" target="_blank" rel="noopener">${esc(r.t)}</a></span>
+    <span class="m"><span class="pill">${esc(r.ty)}</span><span class="pill ${r.c==="Free"?"free":"paid"}">${esc(r.c)}</span><span>${esc(r.by)}</span><span>~${r.h} h</span></span>
+    ${r.note?`<span class="n" style="display:block">${esc(r.note)}</span>`:""}</span></label></li>`).join("")}</ul>
+   <div class="proof"><b>Proof to build:</b> ${esc(s.proof)}</div>
+  </article>`}).join("")+`</div>`;
+ }
+ $("tracks").innerHTML=out||`<p class="empty">Nothing matches that search. Try \u201cSQL\u201d, \u201cevals\u201d or \u201ccheckout\u201d.</p>`;
+}
+function phaseKey(){$("phaseKey").innerHTML=Object.values(PH).map(([n,c])=>`<span style="--c:${c}">${esc(n)}</span>`).join("")}
+function all(){gantt();stats();cards()}
+
+/* db sync */
+let db=null,uid=null;
+const put=(id,val)=>{if(!db||!uid)return;db.doc("data/users/"+uid+"/"+id).set(val).catch(()=>{$("sync").textContent="Couldn't save to your account just now; kept in this browser."})};
+
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.matches("input[data-id]")){const id=t.dataset.id;if(t.checked)st.done[id]=true;else delete st.done[id];saveLocal();put(id,{done:t.checked,at:Date.now()});
+  t.closest("li").classList.toggle("done",t.checked);gantt();stats();
+  const s=S.find(s=>id.startsWith(s.id+"-"));const pc=pct(s.r);const card=$(s.id);card.querySelector(".prog i").style.width=pc+"%";card.querySelector("[data-pc]").textContent=pc+"%";}
+ if(t.id==="startDate"){st.start=t.value||today();saveLocal();put("_start",{date:st.start,at:Date.now()});gantt()}
+});
+$("filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filt=b.dataset.f;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));cards()});
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();cards()});
+
+if(!st.start){st.start=today();saveLocal()}
+$("startDate").value=st.start;
+phaseKey();all();
+const ro=new ResizeObserver(()=>gantt());ro.observe($("gantt"));
+
+(async()=>{
+ try{
+  const use=window.claude&&window.claude.use;if(!use)return;
+  const u=await window.claude.use("user");const d=await window.claude.use("db");if(!u||!d)return;
+  uid=await u.id();if(!uid)return;db=d;
+  db.collection("data/users/"+uid).onSnapshot(snap=>{
+   if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+   if(!snap.docs.length){ // first visit with an account: upload what's ticked locally
+    Object.keys(st.done).forEach(id=>put(id,{done:true,at:Date.now()}));put("_start",{date:st.start,at:Date.now()});
+    $("sync").textContent="Progress is now saved to your account.";return}
+   const nd={};let start=st.start;
+   snap.docs.forEach(x=>{const v=x.data();if(x.id==="_start"){if(v.date)start=v.date}else if(v.done)nd[x.id]=true});
+   st.done=nd;st.start=start;saveLocal();$("startDate").value=st.start;
+   const f=document.activeElement&&document.activeElement.id;all();if(f&&$(f))$(f).focus();
+   $("sync").textContent="Synced with your account.";
+  },()=>{$("sync").textContent="Account sync unavailable; using this browser."});
+ }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
